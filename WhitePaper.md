@@ -8,7 +8,19 @@
 
 ## Implementation
 
+### Basic concepts
+
+#### JSON-ld
+
+#### JWT
+
+#### Linked Data Signatures
+
 ### Registration
+
+#### UserDoc.json
+
+#### Credential.json
 
 ### Authentication
 
