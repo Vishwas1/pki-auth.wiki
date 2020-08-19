@@ -36,7 +36,7 @@ Take a look at a simple linked data document:
 }
 ```
 
-Now to add authenticity, we can further add __proof__ 
+Now to add authenticity, we can further add _proof_ property with the above document. 
 
 ```json
 {
@@ -56,7 +56,7 @@ Now to add authenticity, we can further add __proof__
   }
 }
 ```
-
+As you can see the example lds-proof document uses `Ed25519Signature2018` proof type to produce verifiable digital signature. 
 
 
 #### JWT
