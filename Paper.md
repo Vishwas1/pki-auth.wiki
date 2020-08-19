@@ -17,9 +17,49 @@ Keywords: _PublickeyInfracture, PKI, Cryptography, Authentication, Authorization
 
 #### JSON-ld
 
-#### JWT
+JSON-LD is an abbreviation for __ JavaScript Object Notation for Linked Data__. In order to understand JSON-LD, we must understand __Linked Data__ first. Normally, when a communication happens over web between send and receiver, they passes unstructured data to each other. The unstructured data are inefficient and inaccurate as the recipient system might not be able to understand what this data is about. Moreover, it also can not know what to do with this data or how to relate this data to other data. The problem is more evident when the communicating bodies are two machines/systems. This where _Linked Data__ comes into picture which not only provides schema, which help them understand what is this data, to the data but also adds context and embed links to other pieces of data.  It is a way to create a network of standards-based, machine-readable data across Web sites which allows an application to start at one piece of linked data, and follow embedded links to other pieces of linked data that are hosted on different sites across the Web [1]. The Linked Data is recommended best practice for exposing, sharing and connecting information on the Web using standards, such as URLs, to identity things and their properties. 
+
+JSON-LD is a syntax to serialize Linked Data in JSON format.  It is based on the already successful JSON format and provides a way to help JSON data interoperate at Web-scale [2]. It is designed to be usable directly as JSON, with no knowledge of RDF [3].
 
 #### Linked Data Signatures
+
+With increase in usage of Linked Data for a variety of applications, there is certainly  a need to be able to verify the authenticity and integrity of these documents, which can be guaranteed by appending a mathematical __proof__ whose values is a digital signature of the document. Basically, it adds authentication and integrity protection to linked data documents through the use of mathematical proofs without sacrificing Linked Data features such as extensibility and composability [4]. 
+
+Example:
+
+Take a look at a simple linked data document:
+
+```json
+{
+  "@context": "https://w3id.org/identity/v1",
+  "title": "Hello World!"
+}
+```
+
+Now to add authenticity, we can further add __proof__ 
+
+```json
+{
+  "@context": [
+    "https://www.w3.org/2018/credentials/v1",
+    "https://www.w3.org/2018/credentials/examples/v1"
+  ],
+  "title": "Hello World!",
+  "proof": {
+    "type": "Ed25519Signature2018",
+    "proofPurpose": "assertionMethod",
+    "created": "2017-09-23T20:21:34Z",
+    "verificationMethod": "did:example:123456#key1",
+    "challenge": "2bbgh3dgjg2302d-d2b3gi423d42",
+    "domain": "example.org",
+    "jws": "eyJ0eXAiOiJK...gFWFOEjXk"
+  }
+}
+```
+
+
+
+#### JWT
 
 ### Registration
 
@@ -44,3 +84,8 @@ Keywords: _PublickeyInfracture, PKI, Cryptography, Authentication, Authorization
 ## Conclusion
 
 ## Reference
+
+1. W3C Linked Data https://www.w3.org/TR/json-ld11/#introduction
+2. JSON for Linking Data https://json-ld.org/
+3. W3C RDF https://www.w3.org/TR/rdf11-concepts/
+4. W3C ld-proofs https://w3c-ccg.github.io/ld-proofs/
