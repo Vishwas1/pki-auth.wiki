@@ -15,6 +15,8 @@ Keywords: _PublickeyInfracture, PKI, Cryptography, Authentication, Authorization
 
 ### Basic concepts
 
+Before we jump into the protocol, let us brush up our knowledge on some of the core concepts which we are going to use in our protocol.  
+
 #### JSON-ld
 
 JSON-LD is an abbreviation for _JavaScript Object Notation for Linked Data_. In order to understand JSON-LD, we must understand __Linked Data__ first. Normally, when a communication happens over web between send and receiver, they passes unstructured data to each other. The unstructured data are inefficient and inaccurate as the recipient system might not be able to understand what this data is about. Moreover, it also can not know what to do with this data or how to relate this data to other data. The problem is more evident when the communicating bodies are two machines/systems. This where _Linked Data_ comes into picture which not only provides schema, which help them understand what is this data, to the data but also adds context and embed links to other pieces of data.  It is a way to create a network of standards-based, machine-readable data across Web sites which allows an application to start at one piece of linked data, and follow embedded links to other pieces of linked data that are hosted on different sites across the Web [1]. The Linked Data is recommended best practice for exposing, sharing and connecting information on the Web using standards, such as URLs, to identity things and their properties. 
